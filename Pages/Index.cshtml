@@ -1,0 +1,32 @@
+﻿@page
+@model ProductAPI.Pages.IndexModel
+
+
+<div id="wrapper" class="container">
+    <div id="product-list-title" class="row text-center">
+        <h2>Available Products</h2>
+    </div>
+
+    @foreach (var product in Model.ProductList)
+    {
+        <div class="card mb-3" style="max-width: 540px;">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="https://placehold.co/400" class="img-fluid rounded-start" alt="@product.Name">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text">@product.Description</p>
+                        <p class="card-text"><strong>Price:</strong> $@product.Price</p>
+                        <button class="btn btn-outline dark">@product.Promo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+
+</div>
+
+
